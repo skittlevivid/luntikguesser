@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лунтик Guesser</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@font-face { font-family: 'Pusab'; src: url('/static/gdtheme/Pusab%20full.ttf') format('truetype'); }
+@font-face { font-family: 'PusabRus'; src: url('/static/gdtheme/Pusab-Rus.ttf') format('truetype'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0f0f1a;
+  --card: rgba(22,22,38,0.85);
+  --border: rgba(255,255,255,0.06);
+  --text: rgba(255,255,255,0.85);
+  --text2: rgba(255,255,255,0.45);
+  --text3: rgba(255,255,255,0.3);
+  --accent: #a78bfa;
+  --accent2: #7c3aed;
+  --grad1: #a78bfa;
+  --grad2: #f472b6;
+  --tabletop-h: 36px;
+  --tablebot-h: 24px;
+}
+body.light {
+  --bg: #f5f5f7;
+  --card: rgba(255,255,255,0.85);
+  --border: rgba(0,0,0,0.08);
+  --text: rgba(0,0,0,0.85);
+  --text2: rgba(0,0,0,0.45);
+  --text3: rgba(0,0,0,0.3);
+}
+body.purple {
+  --bg: #120b1a;
+  --card: rgba(30,15,50,0.85);
+  --border: rgba(167,139,250,0.1);
+  --accent: #c084fc;
+  --accent2: #a855f7;
+  --grad1: #c084fc;
+  --grad2: #e879f9;
+}
+body.ocean {
+  --bg: #0a1628;
+  --card: rgba(10,30,55,0.85);
+  --border: rgba(56,189,248,0.08);
+  --accent: #38bdf8;
+  --accent2: #0ea5e9;
+  --grad1: #38bdf8;
+  --grad2: #2dd4bf;
+}
+body.gd {
+  --bg: #0a0a1a;
+  --card: transparent;
+  --border: transparent;
+  --text: #ffffff;
+  --text2: rgba(255,255,255,0.7);
+  --text3: rgba(255,255,255,0.4);
+  --accent: #ffd700;
+  --accent2: #ff8c00;
+  --grad1: #ffd700;
+  --grad2: #ff8c00;
+}
+body.gd { background: #0a0a1a; background-image: none; font-family: 'Pusab','PusabRus',sans-serif; }
+body.gd .card {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.75) 630px, transparent 630px);
+  border: none; border-radius: 0; backdrop-filter: none;
+  box-shadow: none; max-width: 760px;
+  font-family: 'Pusab','PusabRus',sans-serif;
+  padding: 44px 32px 0;
+}
+body.gd h1 { -webkit-text-fill-color: #ffd700; background: none; color: #ffd700; text-shadow: 0 0 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 2px 0 #000, 2px 0 0 #000, 0 -2px 0 #000, -2px 0 0 #000; }
+body.gd .sub { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .rounds-section { background: rgba(255,255,255,0.05); border-radius: 0; }
+body.gd .rounds-section label { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .rounds-section input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; width: 100%; }
+body.gd .rounds-section input[type="range"]::-webkit-slider-runnable-track { height: 28px; background: url('/static/gdtheme/slidergroove-uhd.png') center / 100% 100% no-repeat; border: none; border-radius: 0; }
+body.gd .rounds-section input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; background: url('/static/gdtheme/sliderthumb-uhd.png') center / 100% 100% no-repeat; border: none; margin-top: 0; cursor: pointer; }
+body.gd .rounds-section input[type="range"]::-moz-range-track { height: 28px; background: url('/static/gdtheme/slidergroove-uhd.png') center / 100% 100% no-repeat; border: none; }
+body.gd .rounds-section input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; background: url('/static/gdtheme/sliderthumb-uhd.png') center / 100% 100% no-repeat; border: none; cursor: pointer; }
+body.gd .play-btn {
+  background: url('/static/gdtheme/GJ_longBtn01_001.png') center / calc(100% - 3px) 100% no-repeat;
+  border-radius: 0; color: white; text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000;
+  padding: 16px; font-size: 18px; height: auto;
+  width: auto; max-width: 400px; margin: 0 auto 12px;
+}
+body.gd .play-btn:hover { transform: none; filter: brightness(1.15); box-shadow: none; }
+body.gd .lang-toggle { border-radius: 0; font-family: 'Pusab','PusabRus',sans-serif; text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .tabs { background: rgba(255,255,255,0.05); border-radius: 0; }
+body.gd .tab { border-radius: 0; text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .tab.active { background: rgba(255,215,0,0.15); color: #ffd700; }
+body.gd .tab-content p, body.gd .tab-content li { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .footer-text { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; margin-top: 4px; font-size: 9px; }
+body.gd .rounds-section { margin-bottom: 8px; padding: 12px; }
+body.gd #gdGround { display: block; }
+body.gd #gdVideo { display: block; }
+#gdGround, #gdVideo { display: none; }
+body.gd .gd-deco-top {
+  position: absolute; top: -16px; left: 0; right: 0;
+  height: var(--tabletop-h);
+  background: url('/static/gdtheme/GJ_table_top_001.png') top center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+body.gd .gd-deco-bottom {
+  position: relative; display: block; width: calc(100% + 64px);
+  height: var(--tabletop-h);
+  background: url('/static/gdtheme/GJ_table_bottom_001.png') center / 100% 100% no-repeat;
+  pointer-events: none;
+  margin: 4px -32px 0;
+}
+@keyframes shake67 { 0%,100% { transform: translate(0,0); } 10% { transform: translate(-4px,2px); } 20% { transform: translate(4px,-2px); } 30% { transform: translate(-3px,-1px); } 40% { transform: translate(3px,1px); } 50% { transform: translate(-2px,3px); } 60% { transform: translate(2px,-3px); } 70% { transform: translate(-1px,2px); } 80% { transform: translate(1px,-2px); } 90% { transform: translate(-3px,1px); } }
+body.gd.shake67 .card { animation: shake67 0.3s linear infinite; }
+@keyframes diffFly67 { 0% { opacity: 0; transform: translate(0,0) scale(0.3) rotate(0deg); } 100% { opacity: 1; transform: translate(var(--tx),var(--ty)) scale(1) rotate(720deg); } }
+.diff-fly-67 { position: fixed; width: 48px; height: 48px; z-index: 5000; pointer-events: none; opacity: 0; }
+.diff-fly-67.fly { animation: diffFly67 2s ease-out forwards; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(120,80,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,100,150,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(80,200,255,0.05) 0%, transparent 50%);
+  transition: background 0.3s;
+  padding: 20px;
+}
+.card {
+  background: var(--card);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  max-width: 720px;
+  width: 100%;
+  padding: 40px 32px;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+}
+h1 {
+  font-size: 24px; font-weight: 800;
+  background: linear-gradient(135deg, var(--grad1), var(--grad2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin-bottom: 4px;
+}
+.sub { color: var(--text2); font-size: 14px; margin-bottom: 28px; font-weight: 500; }
+.lang-toggle {
+  position: fixed; top: 16px; right: 16px; z-index: 100;
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 6px 12px; color: var(--text2); font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: all 0.2s;
+}
+.lang-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.rounds-section {
+  background: rgba(255,255,255,0.03); border-radius: 16px;
+  padding: 20px; margin-bottom: 20px;
+}
+.rounds-section label { color: var(--text2); font-size: 14px; font-weight: 600; display: block; margin-bottom: 10px; }
+.rounds-section input[type="range"] { width: 100%; -webkit-appearance: none; background: transparent; cursor: pointer; }
+.rounds-section input[type="range"]::-webkit-slider-runnable-track { height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; }
+.rounds-section input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); margin-top: -7px; cursor: pointer; }
+#roundsCount { color: var(--text); font-size: 20px; font-weight: 700; margin-top: 8px; }
+.play-btn {
+  width: 100%; padding: 16px; border: none; border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white; font-size: 17px; font-weight: 700; cursor: pointer;
+  transition: all 0.25s; font-family: inherit; margin-bottom: 20px;
+}
+.play-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(167,139,250,0.3); }
+.tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.03); border-radius: 12px; padding: 3px; }
+.tab {
+  flex: 1; padding: 10px; border: none; border-radius: 10px;
+  background: transparent; color: var(--text2); font-size: 13px;
+  font-weight: 600; cursor: pointer; transition: all 0.25s; font-family: inherit;
+}
+.tab.active { background: rgba(167,139,250,0.15); color: var(--accent); }
+.tab-content { display: none; text-align: left; margin-top: 16px; }
+.tab-content.active { display: block; }
+.tab-content p, .tab-content li { color: var(--text2); font-size: 14px; line-height: 1.8; }
+.tab-content ul { list-style: none; padding: 0; }
+.footer-text { color: var(--text3); font-size: 11px; margin-top: 20px; }
+@keyframes groundScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+</style>
+</head>
+<body>
+<video id="gdVideo" src="/static/gdtheme/Geometry%20Dash%20Menu%20Loop%20But%20Just%20The%20Drums%20-%20Hydronium%20Core%20Two%20(1080p%2C%20h264).mp4" muted loop playsinline style="position:fixed;top:0;left:0;width:100vw;height:100vh;object-fit:cover;z-index:-2;filter:blur(6px);"></video>
+<div id="gdGround" style="position:fixed;bottom:0;left:0;width:200%;height:48px;z-index:-1;background:repeating-linear-gradient(90deg,#2a2a3e 0px,#2a2a3e 40px,#3a3a52 40px,#3a3a52 80px);border-top:3px solid rgba(255,215,0,0.3);animation:groundScroll 3s linear infinite;"></div>
+<button class="lang-toggle" id="langToggle">EN</button>
+
+<div class="card">
+  <div class="gd-deco-top" id="gdDecoTop" style="display:none;"></div>
+  <h1>Лунтик Guesser</h1>
+  <p class="sub" id="subText">Угадай серию по описанию, картинке или содержанию</p>
+
+  <div class="rounds-section">
+    <label id="roundsLabel">Количество раундов</label>
+    <input type="range" id="roundsSlider" min="5" max="67" value="10">
+    <div id="roundsCount">10</div>
+  </div>
+
+  <div class="rounds-section">
+    <label id="timerLabel">Таймер на раунд (0 = без таймера)</label>
+    <input type="range" id="timerSlider" min="0" max="120" value="0" step="5">
+    <div id="timerCount">0 сек</div>
+  </div>
+
+  <button class="play-btn" id="playBtn">▶ <span id="playText">Играть</span></button>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="credits" id="tabCredits">Credits</button>
+    <button class="tab" data-tab="info" id="tabInfo">Info</button>
+  </div>
+
+  <div class="tab-content active" id="tab-credits">
+    <ul>
+      <li><b style="color:var(--text)"><img src="/static/gdtheme/ship_1.png" style="width:20px;height:20px;vertical-align:middle;margin-right:6px;">hornyfla aka WRDC</b></li>
+      <li><b style="color:var(--text)"><img src="/static/gdtheme/ship_1Opencode.png" style="width:20px;height:20px;vertical-align:middle;margin-right:6px;">OpenCode</b></li>
+      <li><b style="color:var(--text)"><img src="/static/gdtheme/ship_50.png" style="width:20px;height:20px;vertical-align:middle;margin-right:6px;">klwp</b></li>
+      <li><b style="color:var(--text)">wrq</b></li>
+      <li style="color:var(--text3)" id="manyThanks">и много крутых ребят ❤️</li>
+    </ul>
+  </div>
+  <div class="tab-content" id="tab-info">
+    <p id="infoModes">3 режима игры</p>
+    <p style="margin-top:8px;"><span id="debugPassLabel">Пароль от дебаг меню</span>: <b style="color:var(--accent)">cooked taco</b></p>
+  </div>
+
+  <div class="footer-text">v2.0</div>
+  <div class="gd-deco-bottom" id="gdDecoBottom" style="display:none;"></div>
+</div>
+
+<script>
+const LANGS = {
+  ru: {
+    subText: 'Угадай серию по описанию, картинке или содержанию',
+    roundsLabel: 'Количество раундов',
+    timerLabel: 'Таймер на раунд (0 = без таймера)',
+    playText: 'Играть',
+    manyThanks: 'и много крутых ребят ❤️',
+    infoModes: '3 режима игры',
+    debugPassLabel: 'Пароль от дебаг меню',
+    tabCredits: 'Credits',
+    tabInfo: 'Info',
+    langBtn: 'EN',
+    langAlt: 'RU'
+  },
+  en: {
+    subText: 'Guess the episode by description, image or plot',
+    roundsLabel: 'Number of rounds',
+    timerLabel: 'Timer per round (0 = no timer)',
+    playText: 'Play',
+    manyThanks: 'and many cool people ❤️',
+    infoModes: '3 game modes',
+    debugPassLabel: 'Debug menu password',
+    tabCredits: 'Credits',
+    tabInfo: 'Info',
+    langBtn: 'RU',
+    langAlt: 'EN'
+  }
+};
+
+let lang = localStorage.getItem('luntik_lang') || 'ru';
+const $ = id => document.getElementById(id);
+
+function applyLang(l) {
+  lang = l;
+  localStorage.setItem('luntik_lang', l);
+  const t = LANGS[l];
+  if (!t) return;
+  for (const [id, text] of Object.entries(t)) {
+    const el = $(id);
+    if (el) el.textContent = text;
+  }
+  $('langToggle').textContent = t.langBtn;
+}
+
+$('langToggle').addEventListener('click', () => {
+  applyLang(lang === 'ru' ? 'en' : 'ru');
+});
+
+const savedLang = localStorage.getItem('luntik_lang') || 'ru';
+applyLang(savedLang);
+
+// Theme from localStorage
+const savedTheme = localStorage.getItem('luntik_theme') || 'dark';
+function applyTheme(theme) {
+  document.body.className = theme;
+  const vid = document.getElementById('gdVideo');
+  const decoTop = document.getElementById('gdDecoTop');
+  const decoBottom = document.getElementById('gdDecoBottom');
+  const isGd = theme === 'gd';
+  if (decoTop) decoTop.style.display = isGd ? 'block' : 'none';
+  if (decoBottom) decoBottom.style.display = isGd ? 'block' : 'none';
+  if (vid) {
+    if (isGd) { vid.play().catch(() => {}); } else { vid.pause(); }
+  }
+}
+applyTheme(savedTheme);
+
+const slider = $('roundsSlider');
+const count = $('roundsCount');
+slider.addEventListener('input', () => {
+  count.textContent = slider.value;
+  localStorage.setItem('luntik_rounds', slider.value);
+  if (slider.value === '67') show67Face();
+});
+const saved = localStorage.getItem('luntik_rounds');
+if (saved) { slider.value = saved; count.textContent = saved; }
+
+function show67Face() {
+  play67Sound();
+  document.body.classList.add('shake67');
+  const diffs = ['/static/gdtheme/difficulty_auto_btn_001.png','/static/gdtheme/difficulty_01_btn_001.png','/static/gdtheme/difficulty_02_btn_001.png','/static/gdtheme/difficulty_04_btn_001.png','/static/gdtheme/difficulty_10_btn_001.png','/static/gdtheme/diffIcon_06_btn_001.png','/static/gdtheme/diffIcon_08_btn_001.png'];
+  const corners = [{ x: -100, y: -100 }, { x: window.innerWidth + 100, y: -100 }, { x: -100, y: window.innerHeight + 100 }, { x: window.innerWidth + 100, y: window.innerHeight + 100 }];
+  let count = 0;
+  const totalIcons = 150;
+  const spawnInterval = setInterval(() => {
+    for (let i = 0; i < 4 && count < totalIcons; i++) {
+      const img = document.createElement('img');
+      img.className = 'diff-fly-67';
+      img.src = diffs[Math.floor(Math.random() * diffs.length)];
+      const corner = corners[count % 4];
+      const targetX = 50 + Math.random() * (window.innerWidth - 100);
+      const targetY = 50 + Math.random() * (window.innerHeight - 100);
+      const tx = targetX - corner.x;
+      const ty = targetY - corner.y;
+      img.style.cssText = `left:${corner.x}px;top:${corner.y}px;--tx:${tx}px;--ty:${ty}px;`;
+      document.body.appendChild(img);
+      requestAnimationFrame(() => img.classList.add('fly'));
+      count++;
+    }
+    if (count >= totalIcons) {
+      clearInterval(spawnInterval);
+      setTimeout(() => {
+        document.body.classList.remove('shake67');
+        document.querySelectorAll('.diff-fly-67').forEach(el => el.remove());
+      }, 2500);
+    }
+  }, 150);
+}
+function play67Sound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523, 659, 784, 1047].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value = freq; osc.type = 'square';
+      gain.gain.setValueAtTime(0.15, ctx.currentTime + i * 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.2);
+      osc.start(ctx.currentTime + i * 0.12);
+      osc.stop(ctx.currentTime + i * 0.12 + 0.2);
+    });
+  } catch(e) {}
+}
+
+const timerSlider = $('timerSlider');
+const timerCount = $('timerCount');
+timerSlider.addEventListener('input', () => {
+  const v = parseInt(timerSlider.value);
+  timerCount.textContent = v === 0 ? '0 сек' : v + ' сек';
+  localStorage.setItem('luntik_timer', v);
+});
+const savedTimer = localStorage.getItem('luntik_timer');
+if (savedTimer !== null) { timerSlider.value = savedTimer; timerCount.textContent = savedTimer === '0' ? '0 сек' : savedTimer + ' сек'; }
+
+$('playBtn').addEventListener('click', () => {
+  const timer = parseInt(timerSlider.value);
+  let url = '/game?rounds=' + slider.value;
+  if (timer > 0) url += '&timer=' + timer;
+  window.location.href = url;
+});
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    $(btn.dataset.tab === 'credits' ? 'tab-credits' : 'tab-info').classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

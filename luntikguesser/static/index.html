@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лунтик Guesser</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@font-face { font-family: 'Pusab'; src: url('/static/gdtheme/Pusab%20full.ttf') format('truetype'); }
+@font-face { font-family: 'PusabRus'; src: url('/static/gdtheme/Pusab-Rus.ttf') format('truetype'); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0f0f1a;
+  --card: rgba(22,22,38,0.85);
+  --border: rgba(255,255,255,0.06);
+  --text: rgba(255,255,255,0.85);
+  --text2: rgba(255,255,255,0.45);
+  --text3: rgba(255,255,255,0.3);
+  --input-bg: rgba(255,255,255,0.04);
+  --input-border: rgba(255,255,255,0.08);
+  --accent: #a78bfa;
+  --accent2: #7c3aed;
+  --grad1: #a78bfa;
+  --grad2: #f472b6;
+  --result-ok: rgba(52,211,153,0.1);
+  --result-ok-border: rgba(52,211,153,0.2);
+  --result-ok-text: #34d399;
+  --result-fail: rgba(251,113,133,0.1);
+  --result-fail-border: rgba(251,113,133,0.2);
+  --result-fail-text: #fb7185;
+}
+body.light {
+  --bg: #f5f5f7;
+  --card: rgba(255,255,255,0.85);
+  --border: rgba(0,0,0,0.08);
+  --text: rgba(0,0,0,0.85);
+  --text2: rgba(0,0,0,0.45);
+  --text3: rgba(0,0,0,0.3);
+  --input-bg: rgba(0,0,0,0.03);
+  --input-border: rgba(0,0,0,0.08);
+}
+body.purple {
+  --bg: #120b1a;
+  --card: rgba(30,15,50,0.85);
+  --border: rgba(167,139,250,0.1);
+  --accent: #c084fc;
+  --accent2: #a855f7;
+  --grad1: #c084fc;
+  --grad2: #e879f9;
+}
+body.ocean {
+  --bg: #0a1628;
+  --card: rgba(10,30,55,0.85);
+  --border: rgba(56,189,248,0.08);
+  --accent: #38bdf8;
+  --accent2: #0ea5e9;
+  --grad1: #38bdf8;
+  --grad2: #2dd4bf;
+}
+body.gd {
+  --bg: #1a1a2e;
+  --card: transparent;
+  --border: transparent;
+  --text: #ffffff;
+  --text2: rgba(255,255,255,0.7);
+  --text3: rgba(255,255,255,0.4);
+  --input-bg: rgba(0,0,0,0.3);
+  --input-border: rgba(255,255,255,0.15);
+  --accent: #ffd700;
+  --accent2: #ff8c00;
+  --grad1: #ffd700;
+  --grad2: #ff8c00;
+  --result-ok: rgba(0,255,136,0.15);
+  --result-ok-border: rgba(0,255,136,0.3);
+  --result-ok-text: #00ff88;
+  --result-fail: rgba(255,68,68,0.15);
+  --result-fail-border: rgba(255,68,68,0.3);
+  --result-fail-text: #ff4444;
+  --tabletop-h: 36px;
+  --tablebot-h: 24px;
+}
+body.gd, body.gd .card, body.gd .modal { font-family: 'Pusab', 'PusabRus', sans-serif; }
+body.gd .card {
+  backdrop-filter: none; border: none; border-radius: 0; box-shadow: none; max-width: 780px;
+  background: rgba(0,0,0,0.75);
+  padding: 44px 32px 0;
+}
+body.gd .top-icons {
+  display: flex; justify-content: flex-end; gap: 4px; margin-bottom: 8px;
+}
+body.gd .top-icons button {
+  width: 34px; height: 34px; border: none; font-size: 0; cursor: pointer;
+  background-size: 75%; background-position: center; background-repeat: no-repeat;
+  background-color: transparent;
+}
+body.gd #leaderboardBtn2 { background-image: url('/static/gdtheme/GJ_statsBtn_001.png'); }
+body.gd #settingsBtn2 { background-image: url('/static/gdtheme/GJ_optionsBtn_001.png'); }
+body.gd #debugTrigger2 { background-image: url('/static/gdtheme/GJ_viewLevelsBtn_001.png'); }
+body.gd .gd-deco-top {
+  position: absolute; top: -16px; left: 0; right: 0;
+  height: var(--tabletop-h);
+  background: url('/static/gdtheme/GJ_table_top_001.png') top center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+body.gd .gd-deco-bottom {
+  position: absolute; top: 100%; left: -16px; right: -16px;
+  height: var(--tabletop-h);
+  background: url('/static/gdtheme/GJ_table_bottom_001.png') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+body.gd .mode-btn {
+  background: url('/static/gdtheme/GJ_longBtn03_001.png') center / 100% 100% no-repeat;
+  color: white; border: none; border-radius: 0; font-size: 10px;
+  text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000;
+  padding: 8px 4px; height: 40px;
+}
+body.gd .mode-btn:hover { color: #ffd700; }
+body.gd .mode-btn.active { background: url('/static/gdtheme/GJ_longBtn03_001.png') center / 100% 100% no-repeat; color: #00ff88; box-shadow: none; text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 0 10px rgba(0,255,136,0.5); }
+body.gd .modes { background: transparent; border-radius: 0; padding: 0; gap: 4px; margin-bottom: 12px; }
+body.gd .check-btn {
+  background: url('/static/gdtheme/GJ_longBtn01_001.png') center / 100% 100% no-repeat;
+  color: white; border: none; border-radius: 0;
+  text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000;
+  height: 46px; font-size: 13px; padding: 10px;
+  width: auto; max-width: 350px; margin: 0 auto;
+}
+body.gd .check-btn:hover:not(:disabled) { transform: none; filter: brightness(1.15); }
+body.gd .next-btn {
+  background: url('/static/gdtheme/GJ_longBtn01_001.png') center / 100% 100% no-repeat;
+  color: white; border: none; border-radius: 0;
+  text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000;
+  height: 38px; font-size: 11px; padding: 8px 16px;
+}
+body.gd .next-btn:hover { filter: brightness(1.15); color: white; }
+body.gd .input-group input {
+  border-radius: 0; border: 2px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.4); color: white;
+  text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000;
+}
+body.gd .input-group input:focus { border-color: rgba(255,215,0,0.5); }
+body.gd .input-group input::placeholder { color: rgba(255,255,255,0.3); }
+body.gd .episode-box { border: 2px solid rgba(255,255,255,0.08); border-radius: 0; background: rgba(0,0,0,0.25); min-height: 80px; }
+body.gd .result-box { border-radius: 0; border-width: 2px; }
+body.gd .header h1 { background: none; color: #ffd700; -webkit-text-fill-color: #ffd700; text-shadow: 0 0 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 2px 0 #000, 2px 0 0 #000, 0 -2px 0 #000, -2px 0 0 #000, 0 3px 0 rgba(0,0,0,0.5); font-size: 24px; }
+body.gd .header p { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .score { color: #ffd700; text-shadow: 0 0 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 2px 0 #000, 2px 0 0 #000, 0 -2px 0 #000, -2px 0 0 #000; }
+body.gd .episode-text { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .footer { border-top: none; margin-top: 8px; padding-top: 4px; }
+body.gd .modal {
+  border: none; border-radius: 0; backdrop-filter: none;
+  background: rgba(0,0,0,0.85);
+  padding: 36px 28px 40px;
+  position: relative;
+}
+body.gd .modal .gd-deco-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: var(--tabletop-h);
+  background: url('/static/gdtheme/GJ_table_top_001.png') top center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+body.gd .modal .gd-deco-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: var(--tablebot-h);
+  background: url('/static/gdtheme/GJ_table_bottom_001.png') bottom center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+body.gd .modal .btn-primary { background: url('/static/gdtheme/GJ_longBtn01_001.png') center / 100% 100% no-repeat; border-radius: 0; color: white; text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; padding: 12px; }
+body.gd .modal input { border-radius: 0; background: rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.1); color: white; }
+body.gd .modal input:focus { border-color: rgba(255,215,0,0.5); }
+body.gd .modal h2 { color: #ffd700; text-shadow: 0 0 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 2px 0 #000; }
+body.gd .modal p { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .leaderboard-item:nth-child(odd) { background: rgba(255,255,255,0.05); }
+body.gd .leaderboard-item.highlight { background: rgba(255,215,0,0.15); border-color: rgba(255,215,0,0.3); }
+body.gd .leaderboard-item { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .username-input { border-radius: 0 !important; }
+body.gd .toast { border-radius: 0; font-family: 'Pusab', 'PusabRus', sans-serif; text-shadow: 0 0 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 2px 0 #000; }
+body.gd .dialog-text { font-size: 16px; text-shadow: 0 0 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 2px 0 #000; }
+body.gd .auth-tab { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .auth-tab[data-tab].active { background: rgba(0,255,136,0.2) !important; color: #00ff88 !important; }
+body.gd .label-text { color: var(--text2); text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .radio-group label { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .btn-secondary { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .result-box p { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .result-box h3 { text-shadow: 0 0 0 #000, 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0 2px 0 #000; }
+body.gd .loading p { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .modal .btn-secondary { background: rgba(255,255,255,0.08); color: white; }
+body.gd .radio-group input[type="radio"] { accent-color: #ffd700; }
+body.gd .loading p { text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; background-image: radial-gradient(ellipse at 20% 50%, rgba(120,80,255,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(255,100,150,0.06) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(80,200,255,0.05) 0%, transparent 50%); transition: background 0.3s; }
+body.gd { background: #0a0a1a; background-image: none; }
+#gdVideo { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: -2; display: none; }
+body.gd #gdVideo { display: block; filter: blur(6px); }
+#gdGround { position: fixed; bottom: 0; left: 0; width: 200%; height: 48px; z-index: -1; display: none; background: repeating-linear-gradient(90deg, #2a2a3e 0px, #2a2a3e 40px, #3a3a52 40px, #3a3a52 80px); border-top: 3px solid rgba(255,215,0,0.3); }
+body.gd #gdGround { display: block; animation: groundScroll 3s linear infinite; }
+@keyframes groundScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes shake { 0%,100% { transform: translate(0,0); } 10% { transform: translate(-4px,2px); } 20% { transform: translate(4px,-2px); } 30% { transform: translate(-3px,-1px); } 40% { transform: translate(3px,1px); } 50% { transform: translate(-2px,3px); } 60% { transform: translate(2px,-3px); } 70% { transform: translate(-1px,2px); } 80% { transform: translate(1px,-2px); } 90% { transform: translate(-3px,1px); } }
+body.gd.shake .card { animation: shake 0.3s linear infinite; }
+@keyframes diffFly { 0% { opacity: 0; transform: translate(0,0) scale(0.3) rotate(0deg); } 100% { opacity: 1; transform: translate(var(--tx),var(--ty)) scale(1) rotate(720deg); } }
+.diff-icon-fly { position: fixed; width: 48px; height: 48px; z-index: 5000; pointer-events: none; opacity: 0; }
+.diff-icon-fly.fly { animation: diffFly 2s ease-out forwards; }
+.card { background: var(--card); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid var(--border); border-radius: 24px; max-width: 720px; width: 100%; padding: 32px; position: relative; box-shadow: 0 32px 64px rgba(0,0,0,0.5); transition: all 0.3s; }
+.top-icons { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 12px; }
+.top-icons button { width: 32px; height: 32px; border: none; background: transparent; cursor: pointer; font-size: 16px; border-radius: 8px; transition: background 0.2s; }
+.top-icons button:hover { background: rgba(255,255,255,0.06); }
+.header { text-align: center; margin-bottom: 24px; }
+.header h1 { font-size: 24px; font-weight: 800; background: linear-gradient(135deg, var(--grad1), var(--grad2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.5px; }
+.header p { font-size: 12px; color: var(--text2); margin-top: 4px; font-weight: 500; }
+.modes { display: flex; gap: 6px; background: rgba(255,255,255,0.04); border-radius: 14px; padding: 4px; margin-bottom: 20px; }
+.mode-btn { flex: 1; padding: 10px 12px; border: none; border-radius: 11px; background: transparent; color: var(--text2); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s; font-family: inherit; }
+.mode-btn:hover { color: var(--text); }
+.mode-btn.active { background: rgba(167,139,250,0.2); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.episode-box { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.episode-box img { max-width: 100%; max-height: 260px; border-radius: 12px; object-fit: contain; }
+.episode-box video { max-width: 100%; max-height: 260px; border-radius: 12px; }
+.episode-text { font-size: 14px; line-height: 1.7; color: var(--text); max-height: 200px; overflow-y: auto; width: 100%; }
+.episode-text::-webkit-scrollbar { width: 4px; }
+.episode-text::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+.loading { text-align: center; padding: 30px; }
+.spinner { width: 28px; height: 28px; border: 3px solid rgba(255,255,255,0.06); border-top: 3px solid var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 12px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading p { color: var(--text3); font-size: 13px; }
+.input-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.input-group input { width: 100%; padding: 12px 14px; border: 1px solid var(--input-border); border-radius: 14px; background: var(--input-bg); color: var(--text); font-size: 14px; outline: none; transition: border 0.2s; font-family: inherit; }
+.input-group input::placeholder { color: var(--text3); }
+.input-group input:focus { border-color: rgba(167,139,250,0.4); }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; }
+.check-btn { width: 100%; padding: 12px; border: none; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.15s, box-shadow 0.2s; font-family: inherit; }
+.check-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(167,139,250,0.3); }
+.check-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.result-box { margin-top: 12px; padding: 16px; border-radius: 14px; display: none; font-size: 14px; line-height: 1.6; }
+.result-box.show { display: block; }
+.result-box.ok { background: var(--result-ok); border: 1px solid var(--result-ok-border); color: var(--result-ok-text); }
+.result-box.fail { background: var(--result-fail); border: 1px solid var(--result-fail-border); color: var(--result-fail-text); }
+.result-box h3 { font-size: 15px; margin-bottom: 6px; }
+.result-box p { font-size: 13px; opacity: 0.8; }
+.footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.score { font-size: 15px; font-weight: 700; color: var(--accent); }
+.next-btn { padding: 10px 20px; border: 1px solid var(--border); border-radius: 12px; background: transparent; color: var(--text2); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+.next-btn:hover { border-color: rgba(167,139,250,0.4); color: var(--accent); }
+input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; width: 100%; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); margin-top: -6px; cursor: pointer; }
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-20px); padding: 12px 24px; border-radius: 12px; background: rgba(0,0,0,0.8); backdrop-filter: blur(12px); color: white; font-size: 14px; font-weight: 600; z-index: 1000; opacity: 0; transition: all 0.3s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.end-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(12px); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 20px; }
+.end-overlay.show { display: flex; }
+.end-box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 40px; max-width: 420px; width: 100%; text-align: center; }
+.end-box h2 { font-size: 24px; margin-bottom: 8px; background: linear-gradient(135deg, var(--grad1), var(--grad2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.end-box .final-score { font-size: 48px; font-weight: 800; color: var(--accent); margin: 16px 0; }
+.end-box p { color: var(--text2); font-size: 14px; margin-bottom: 20px; }
+.end-box button { display: block; width: 100%; padding: 14px; border: none; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; margin-bottom: 10px; }
+.end-box .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; }
+.end-box .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(167,139,250,0.3); }
+.end-box .btn-secondary { background: rgba(255,255,255,0.06); color: var(--text2); }
+.end-box .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+.leaderboard-list { max-height: 300px; overflow-y: auto; }
+.leaderboard-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; margin-bottom: 4px; color: var(--text); font-size: 14px; }
+.leaderboard-item:nth-child(odd) { background: rgba(255,255,255,0.03); }
+.leaderboard-item .rank { color: var(--accent); font-weight: 700; min-width: 30px; }
+.leaderboard-item .name { flex: 1; margin-left: 8px; display: flex; align-items: center; gap: 6px; }
+.leaderboard-item .name .ship-icon { width: 20px; height: 20px; vertical-align: middle; }
+.leaderboard-item .pts { color: var(--text2); font-weight: 600; }
+.leaderboard-item.highlight { background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.3); }
+.username-input { width: 100%; padding: 12px 14px; border: 1px solid var(--input-border); border-radius: 12px; background: var(--input-bg); color: var(--text); font-size: 14px; outline: none; margin-bottom: 12px; font-family: inherit; }
+.username-input:focus { border-color: rgba(167,139,250,0.4); }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.show { display: flex; }
+.modal { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; max-width: 400px; width: 100%; max-height: 80vh; overflow-y: auto; position: relative; }
+.modal h2 { font-size: 18px; color: var(--text); margin-bottom: 16px; font-weight: 700; }
+.modal input:not([type="range"]) { width: 100%; padding: 12px 14px; border: 1px solid var(--input-border); border-radius: 12px; background: var(--input-bg); color: var(--text); font-size: 14px; outline: none; margin-bottom: 12px; font-family: inherit; }
+.modal input:not([type="range"]):focus { border-color: rgba(167,139,250,0.4); }
+.modal .btn-row { display: flex; gap: 8px; }
+.modal .btn-row button { flex: 1; padding: 10px; border-radius: 12px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.modal .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; }
+.modal .btn-primary:hover { box-shadow: 0 4px 16px rgba(167,139,250,0.3); }
+.modal .btn-secondary { background: rgba(255,255,255,0.06); color: var(--text2); }
+.modal .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+.modal .debug-info { color: var(--text2); font-size: 13px; margin-top: 8px; }
+.debug-panel { margin-top: 12px; display: none; }
+.debug-panel.show { display: block; }
+.radio-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.radio-group label { color: var(--text); font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.radio-group input[type="radio"] { accent-color: var(--accent); width: auto; margin-bottom: 0; }
+.auth-tab:hover { color: var(--text); }
+.dialog-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 5000; display: none; align-items: center; justify-content: center; padding: 20px; cursor: pointer; }
+.dialog-overlay.show { display: flex; }
+.dialog-box { display: flex; align-items: flex-start; gap: 16px; max-width: 500px; width: 100%; cursor: pointer; }
+.dialog-box img { width: 80px; height: 80px; flex-shrink: 0; image-rendering: pixelated; }
+.dialog-text { font-family: 'Pusab','PusabRus',sans-serif; color: white; font-size: 18px; line-height: 1.5; text-shadow: 2px 2px 0 rgba(0,0,0,0.5); padding-top: 10px; }
+.settings-lang { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 16px; }
+.settings-lang button { padding: 8px 20px; border: 2px solid rgba(255,255,255,0.15); border-radius: 6px; background: transparent; color: var(--text2); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.settings-lang button:hover { border-color: var(--accent); color: var(--accent); }
+.settings-lang button.active { border-color: var(--accent); color: var(--accent); background: rgba(167,139,250,0.1); }
+body.gd .settings-lang button { border-radius: 0; border-color: rgba(255,255,255,0.2); text-shadow: 0 0 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0 1px 0 #000; }
+body.gd .settings-lang button.active { border-color: #ffd700; color: #ffd700; }
+</style>
+</head>
+<body>
+<video id="gdVideo" src="/static/gdtheme/Geometry%20Dash%20Menu%20Loop%20But%20Just%20The%20Drums%20-%20Hydronium%20Core%20Two%20(1080p%2C%20h264).mp4" muted loop playsinline></video>
+<div id="gdGround"></div>
+
+<div class="card">
+  <div class="top-icons" id="topIcons">
+    <button class="trophy-btn" id="leaderboardBtn2" title="Таблица лидеров">🏆</button>
+    <button class="trophy-btn" id="settingsBtn2" title="Настройки">⚙</button>
+    <button class="trophy-btn" id="debugTrigger2" title="Debug">🔧</button>
+  </div>
+  <div class="gd-deco-top" id="gdDecoTop" style="display:none;"></div>
+
+  <div class="header">
+    <h1>Лунтик Guesser</h1>
+    <p style="display:flex;justify-content:center;gap:12px;font-size:13px;color:var(--text2);margin-top:4px;font-weight:500;">
+      <span id="progressText" data-i18n="roundsProgress">Раунд 1 из 10</span>
+      <span id="nickDisplay" style="color:var(--accent);font-weight:600;">—</span>
+    </p>
+  </div>
+
+  <div class="modes" id="modeSelector">
+    <button class="mode-btn active" data-mode="title" data-i18n="titleMode">По описанию</button>
+    <button class="mode-btn" data-mode="summary" data-i18n="summaryMode">По содержанию</button>
+    <button class="mode-btn" data-mode="image" data-i18n="imageMode">По картинке</button>
+  </div>
+
+  <div class="episode-box" id="episodeBox">
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Загружаем...</p>
+    </div>
+    <img id="episodeImage" style="display:none" alt="">
+    <video id="episodeVideo" style="display:none" controls muted loop></video>
+    <div id="episodeText" class="episode-text" style="display:none"></div>
+  </div>
+
+  <div class="input-group">
+    <input type="text" id="answerInput" data-i18n="inputPlaceholder" placeholder="Напиши ответ..." autocomplete="off">
+    <button class="check-btn" id="checkBtn" data-i18n="checkBtn" disabled>Проверить</button>
+  </div>
+
+  <div class="result-box" id="resultBox"></div>
+
+  <div class="footer">
+    <div class="score"><span data-i18n="score">Счёт</span>: <span id="scoreDisplay">0</span></div>
+    <span id="timerDisplay" style="color:var(--text3);font-size:12px;font-weight:600;display:none;">—</span>
+    <button class="next-btn" id="nextBtn" data-i18n="nextBtn">Следующая →</button>
+  </div>
+  <div class="gd-deco-bottom" id="gdDecoBottom" style="display:none;"></div>
+</div>
+
+<div class="dialog-overlay" id="dialogOverlay">
+  <div class="dialog-box" id="dialogBox">
+    <img id="dialogIcon" src="/static/gdtheme/dialogIcon_010-uhd.png" alt="">
+    <div class="dialog-text" id="dialogText">Don't really recommend u going there</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="end-overlay" id="endOverlay">
+  <div class="end-box">
+    <h2 data-i18n="endTitle">Игра окончена!</h2>
+    <div class="final-score" id="finalScore">0</div>
+    <p data-i18n="endScore">очков за игру</p>
+    <button class="btn-primary" id="postScoreBtn" data-i18n="postScore">🏆 Запостить в таблицу лидеров</button>
+    <button class="btn-secondary" id="backToMenuBtn" data-i18n="backMenu">← В меню</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="lbModal">
+  <div class="modal">
+    <div class="gd-deco-top" style="display:none;"></div>
+    <div class="gd-deco-bottom" style="display:none;"></div>
+    <h2 data-i18n="lbTitle">🏆 Таблица лидеров</h2>
+    <div id="usernamePrompt" style="display:none;">
+      <input class="username-input" id="lbUsername" data-i18n="usernamePrompt" placeholder="Введите свой никнейм..." maxlength="20" autocomplete="off">
+      <div class="btn-row">
+        <button class="btn-primary" id="lbSubmitBtn" data-i18n="submit">Отправить</button>
+        <button class="btn-secondary" id="lbCancelBtn" data-i18n="cancel">Отмена</button>
+      </div>
+    </div>
+    <div class="leaderboard-list" id="lbList"></div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn-secondary" id="lbCloseBtn" style="flex:1;" data-i18n="close">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="debugModal">
+  <div class="modal">
+    <div class="gd-deco-top" style="display:none;"></div>
+    <div class="gd-deco-bottom" style="display:none;"></div>
+    <h2 data-i18n="debug">Debug</h2>
+    <input type="password" id="debugPassword" data-i18n="debugPass" placeholder="Пароль" autocomplete="new-password">
+    <button class="btn-primary" id="debugUnlockBtn" style="width:100%;padding:12px;border:none;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:12px;" data-i18n="enter">Войти</button>
+    <div class="debug-panel" id="debugPanel">
+      <input type="password" id="debugApiKey" data-i18n="apiKey" placeholder="DeepSeek API ключ" autocomplete="new-password">
+      <div class="debug-info" id="debugEpisodeInfo" data-i18n="episode">Серия: —</div>
+      <div class="btn-row">
+        <button class="btn-secondary" id="debugSetBtn" data-i18n="setEp">Установить серию</button>
+        <button class="btn-secondary" id="debugCloseBtn" data-i18n="closeDbg">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="authModal">
+  <div class="modal" style="max-width:360px;">
+    <div class="gd-deco-top" style="display:none;"></div>
+    <div class="gd-deco-bottom" style="display:none;"></div>
+    <div style="display:flex;gap:0;margin-bottom:20px;background:rgba(255,255,255,0.04);border-radius:12px;padding:3px;">
+      <button class="auth-tab" data-tab="login" style="flex:1;padding:8px;border:none;border-radius:9px;background:rgba(167,139,250,0.2);color:var(--accent);font-weight:700;cursor:pointer;font-family:inherit;font-size:13px;transition:all 0.2s;" data-i18n="login">Вход</button>
+      <button class="auth-tab" data-tab="signup" style="flex:1;padding:8px;border:none;border-radius:9px;background:transparent;color:var(--text2);font-weight:600;cursor:pointer;font-family:inherit;font-size:13px;transition:all 0.2s;" data-i18n="signup">Регистрация</button>
+    </div>
+    <div id="authLogin">
+      <input class="username-input" id="loginUsername" data-i18n="usernamePH" placeholder="Логин" maxlength="20" autocomplete="off">
+      <input type="password" id="loginPassword" data-i18n="passwordPH" placeholder="Пароль" autocomplete="new-password">
+      <button class="btn-primary" id="loginBtn" style="width:100%;padding:12px;border-radius:12px;border:none;font-weight:700;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:15px;" data-i18n="loginBtn">Войти</button>
+    </div>
+    <div id="authSignup" style="display:none;">
+      <input class="username-input" id="signupUsername" data-i18n="usernamePH" placeholder="Логин" maxlength="20" autocomplete="off">
+      <input type="password" id="signupPassword" data-i18n="passwordPH" placeholder="Пароль" autocomplete="new-password">
+      <button class="btn-primary" id="signupBtn" style="width:100%;padding:12px;border-radius:12px;border:none;font-weight:700;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:15px;" data-i18n="signupBtn">Зарегистрироваться</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal">
+    <div class="gd-deco-top" style="display:none;"></div>
+    <div class="gd-deco-bottom" style="display:none;"></div>
+    <h2 data-i18n="settings">Настройки</h2>
+    <p class="label-text" style="color:var(--text2);font-size:13px;margin:0 0 8px;" data-i18n="theme">Тема оформления</p>
+    <div class="radio-group" id="themeGroup">
+      <label><input type="radio" name="theme" value="dark" checked> <span data-i18n="themeDark">🌙 Тёмная</span></label>
+      <label><input type="radio" name="theme" value="light"> <span data-i18n="themeLight">☀️ Светлая</span></label>
+      <label><input type="radio" name="theme" value="purple"> <span data-i18n="themePurple">🔮 Фиолетовая</span></label>
+      <label><input type="radio" name="theme" value="ocean"> <span data-i18n="themeOcean">🌊 Океан</span></label>
+      <label><input type="radio" name="theme" value="gd"> <span data-i18n="themeGD">🎮 Geometry Dash</span></label>
+    </div>
+    <div class="settings-lang" id="settingsLang">
+      <button data-lang="ru" id="settingsLangRu" class="active">Русский</button>
+      <button data-lang="en" id="settingsLangEn">English</button>
+    </div>
+    <div class="btn-row" style="margin-top:12px;">
+      <button class="btn-primary" id="settingsCloseBtn" data-i18n="done">Готово</button>
+    </div>
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);text-align:center;">
+      <p class="label-text" style="color:var(--text3);font-size:11px;line-height:1.6;">
+        <b style="color:var(--text2)"><img src="/static/gdtheme/ship_1.png" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;">hornyfla aka WRDC</b> &middot;
+        <b style="color:var(--text2)"><img src="/static/gdtheme/ship_1Opencode.png" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;">OpenCode</b> &middot;
+        <b style="color:var(--text2)"><img src="/static/gdtheme/ship_50.png" style="width:16px;height:16px;vertical-align:middle;margin-right:4px;">klwp</b> &middot;
+        wrq<br>
+        и много крутых ребят ❤️
+      </p>
+      <p style="color:var(--text3);font-size:10px;margin-top:4px;">Пароль от дебаг меню: cooked taco</p>
+    </div>
+  </div>
+</div>
+
+<script>
+let episodesByMode = { title: null, summary: null, image: null };
+let currentEpisode = null;
+let currentMode = 'title';
+let totalRounds = parseInt(new URLSearchParams(window.location.search).get('rounds')) || parseInt(localStorage.getItem('luntik_rounds') || '10');
+let perRoundTimer = parseInt(new URLSearchParams(window.location.search).get('timer')) || parseInt(localStorage.getItem('luntik_timer') || '0');
+let timerInterval = null;
+let timeLeft = 0;
+
+const LANGS = {
+  ru: {
+    'roundsProgress': 'Раунд {n} из {t}',
+    'titleMode': 'По описанию',
+    'summaryMode': 'По содержанию',
+    'imageMode': 'По картинке',
+    'inputPlaceholder': 'Напиши ответ...',
+    'checkBtn': 'Проверить',
+    'nextBtn': 'Следующая →',
+    'score': 'Счёт: {s}',
+    'correct': '✓ Угадано!',
+    'wrong': '✗ Не угадал',
+    'similarity': 'Совпадение: {s}%',
+    'need50': ' (нужно 50%)',
+    'correctAnswer': 'Правильный ответ: {a}',
+    'hitNext': 'Жми "Следующая".',
+    'noAccept': 'Ответ не принимается. Жми "Следующая".',
+    'titleGuess': 'Название этой серии?',
+    'summaryGuess': 'Что было в этой серии?',
+    'imageGuess': 'Название по картинке?',
+    'epTitle': 'Название серии: «{t}»',
+    'noSummary': 'Описание отсутствует',
+    'loadError': 'Не загрузилось. Обнови.',
+    'endTitle': 'Игра окончена!',
+    'endScore': 'очков за игру',
+    'postScore': '🏆 Запостить в таблицу лидеров',
+    'backMenu': '← В меню',
+    'lbTitle': '🏆 Таблица лидеров',
+    'lbEmpty': 'Пока нет результатов',
+    'usernamePrompt': 'Введите свой никнейм...',
+    'submit': 'Отправить',
+    'cancel': 'Отмена',
+    'close': 'Закрыть',
+    'settings': 'Настройки',
+    'theme': 'Тема оформления',
+    'themeDark': '🌙 Тёмная',
+    'themeLight': '☀️ Светлая',
+    'themePurple': '🔮 Фиолетовая',
+    'themeOcean': '🌊 Океан',
+    'themeGD': '🎮 Geometry Dash',
+    'done': 'Готово',
+    'debug': 'Debug',
+    'debugPass': 'Пароль',
+    'enter': 'Войти',
+    'apiKey': 'DeepSeek API ключ',
+    'episode': 'Серия: {n} | Сезон: {s}',
+    'setEp': 'Установить серию',
+    'closeDbg': 'Закрыть',
+    'wrongPass': 'Неверный пароль',
+    'error': 'Ошибка',
+    'points': '+10 очков',
+    'welcome': '👋 Добро пожаловать!',
+    'enterNick': 'Введите никнейм',
+    'nickPlaceholder': 'Никнейм',
+    'startBtn': 'Начать',
+    'login': 'Вход',
+    'signup': 'Регистрация',
+    'usernamePH': 'Логин',
+    'passwordPH': 'Пароль',
+    'loginBtn': 'Войти',
+    'signupBtn': 'Зарегистрироваться',
+    'authError': 'Ошибка',
+    'userExists': 'Логин уже занят',
+    'badUsername': 'Логин: буквы, цифры, _ (2-20 символов)',
+    'timeout': '⏰ Время вышло!',
+    'dialog1': 'Не советую туда заходить',
+    'dialog2': '...',
+    'dialogClose': '(нажми чтобы закрыть)',
+    'langRu': 'Русский',
+    'langEn': 'English'
+  },
+  en: {
+    'roundsProgress': 'Round {n} of {t}',
+    'titleMode': 'By Description',
+    'summaryMode': 'By Plot',
+    'imageMode': 'By Image',
+    'inputPlaceholder': 'Type your answer...',
+    'checkBtn': 'Check',
+    'nextBtn': 'Next →',
+    'score': 'Score: {s}',
+    'correct': '✓ Correct!',
+    'wrong': '✗ Wrong',
+    'similarity': 'Match: {s}%',
+    'need50': ' (need 50%)',
+    'correctAnswer': 'Correct answer: {a}',
+    'hitNext': 'Click "Next".',
+    'noAccept': 'Not accepted. Click "Next".',
+    'titleGuess': 'What is the title?',
+    'summaryGuess': 'What happened in this episode?',
+    'imageGuess': 'Title by image?',
+    'epTitle': 'Title: «{t}»',
+    'noSummary': 'No description',
+    'loadError': 'Failed to load. Refresh.',
+    'endTitle': 'Game Over!',
+    'endScore': 'points',
+    'postScore': '🏆 Post to leaderboard',
+    'backMenu': '← To menu',
+    'lbTitle': '🏆 Leaderboard',
+    'lbEmpty': 'No results yet',
+    'usernamePrompt': 'Enter your username...',
+    'submit': 'Submit',
+    'cancel': 'Cancel',
+    'close': 'Close',
+    'settings': 'Settings',
+    'theme': 'Theme',
+    'themeDark': '🌙 Dark',
+    'themeLight': '☀️ Light',
+    'themePurple': '🔮 Purple',
+    'themeOcean': '🌊 Ocean',
+    'themeGD': '🎮 Geometry Dash',
+    'done': 'Done',
+    'debug': 'Debug',
+    'debugPass': 'Password',
+    'enter': 'Enter',
+    'apiKey': 'DeepSeek API key',
+    'episode': 'Ep: {n} | Season: {s}',
+    'setEp': 'Set episode',
+    'closeDbg': 'Close',
+    'wrongPass': 'Wrong password',
+    'error': 'Error',
+    'points': '+10 points',
+    'welcome': '👋 Welcome!',
+    'enterNick': 'Enter your nickname',
+    'nickPlaceholder': 'Nickname',
+    'startBtn': 'Start',
+    'login': 'Login',
+    'signup': 'Sign Up',
+    'usernamePH': 'Username',
+    'passwordPH': 'Password',
+    'loginBtn': 'Log in',
+    'signupBtn': 'Sign up',
+    'authError': 'Error',
+    'userExists': 'Username already taken',
+    'badUsername': 'Username: letters, numbers, _ (2-20 chars)',
+    'timeout': '⏰ Time\'s up!',
+    'dialog1': 'Don\'t really recommend u going there',
+    'dialog2': '...',
+    'dialogClose': '(click to close)',
+    'langRu': 'Русский',
+    'langEn': 'English'
+  }
+};
+
+let lang = localStorage.getItem('luntik_lang') || 'ru';
+
+function t(key, vars = {}) {
+  let txt = (LANGS[lang] || LANGS.ru)[key] || key;
+  for (const [k, v] of Object.entries(vars)) txt = txt.replace('{' + k + '}', v);
+  return txt;
+}
+
+function applyLangUI() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = t(key);
+    else el.textContent = t(key);
+  });
+  $('settingsLangRu').textContent = t('langRu');
+  $('settingsLangEn').textContent = t('langEn');
+  $('settingsLangRu').className = lang === 'ru' ? 'active' : '';
+  $('settingsLangEn').className = lang === 'en' ? 'active' : '';
+  $('progressText').textContent = t('roundsProgress', { n: Math.min(roundsPlayed + 1, totalRounds), t: totalRounds });
+  $('scoreDisplay').textContent = t('score', { s: score });
+}
+
+const freshStart = new URLSearchParams(window.location.search).has('rounds');
+if (freshStart) {
+  localStorage.setItem('luntik_rounds', totalRounds.toString());
+  localStorage.setItem('luntik_timer', perRoundTimer.toString());
+}
+
+let username = '';
+let score = 0;
+let answeredEpisodes = [];
+let roundsPlayed = 0;
+let postingScore = false;
+let dialogStep = 0;
+let gdDialogShown = false;
+
+function lsKey(key) {
+  return 'luntik_' + (username || 'default') + '_' + key;
+}
+
+function loadState() {
+  if (!username) { score = 0; answeredEpisodes = []; roundsPlayed = 0; return; }
+  score = parseInt(localStorage.getItem(lsKey('score')) || '0');
+  answeredEpisodes = JSON.parse(localStorage.getItem(lsKey('answered')) || '[]');
+  roundsPlayed = parseInt(localStorage.getItem(lsKey('roundsPlayed')) || '0');
+}
+
+function saveState() {
+  if (!username) return;
+  localStorage.setItem(lsKey('score'), score.toString());
+  localStorage.setItem(lsKey('answered'), JSON.stringify(answeredEpisodes));
+  localStorage.setItem(lsKey('roundsPlayed'), roundsPlayed.toString());
+}
+
+function clearState() {
+  if (!username) return;
+  localStorage.removeItem(lsKey('score'));
+  localStorage.removeItem(lsKey('answered'));
+  localStorage.removeItem(lsKey('roundsPlayed'));
+}
+
+function updateNickDisplay() { $('nickDisplay').textContent = username || '—'; }
+
+const $ = id => document.getElementById(id);
+const toast = $('toast');
+
+$('scoreDisplay').textContent = score;
+updateProgress();
+
+function showToast(msg) {
+  toast.textContent = msg; toast.className = 'toast show';
+  clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function updateProgress() {
+  $('progressText').textContent = t('roundsProgress', { n: Math.min(roundsPlayed + 1, totalRounds), t: totalRounds });
+}
+
+function startTimer() {
+  stopTimer();
+  if (perRoundTimer <= 0) { $('timerDisplay').style.display = 'none'; return; }
+  timeLeft = perRoundTimer;
+  $('timerDisplay').style.display = 'inline';
+  $('timerDisplay').textContent = timeLeft + 'с';
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    $('timerDisplay').textContent = timeLeft + 'с';
+    if (timeLeft <= 0) {
+      stopTimer();
+      $('timerDisplay').textContent = t('timeout');
+      $('checkBtn').click();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+async function loadEpisodeForMode(mode) {
+  if (roundsPlayed >= totalRounds) { showEndScreen(); return; }
+  const box = $('episodeBox'), loading = $('loading'), img = $('episodeImage');
+  const video = $('episodeVideo'), epText = $('episodeText'), resultBox = $('resultBox');
+  const checkBtn = $('checkBtn'), answerInput = $('answerInput');
+  loading.style.display = 'block';
+  img.style.display = 'none'; video.style.display = 'none'; epText.style.display = 'none';
+  resultBox.classList.remove('show');
+  checkBtn.disabled = true; answerInput.disabled = false; answerInput.value = '';
+  try {
+    const res = await fetch('/api/random');
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    episodesByMode[mode] = data;
+    currentEpisode = data;
+    await renderEpisode();
+    checkBtn.disabled = false; answerInput.focus();
+    stopTimer(); startTimer();
+  } catch (e) {
+    box.innerHTML = '<p style="color:#fb7185;text-align:center;padding:20px;font-size:14px;">' + t('loadError') + '</p>';
+  } finally { loading.style.display = 'none'; }
+}
+
+async function switchMode(mode) {
+  currentMode = mode;
+  $('resultBox').classList.remove('show');
+  if (episodesByMode[mode]) { currentEpisode = episodesByMode[mode]; await renderEpisode(); }
+  else { await loadEpisodeForMode(mode); }
+}
+
+async function renderEpisode() {
+  if (!currentEpisode) return;
+  const epText = $('episodeText'), img = $('episodeImage'), video = $('episodeVideo'), answerInput = $('answerInput');
+  epText.style.display = 'none'; img.style.display = 'none'; video.style.display = 'none';
+  const epRes = await fetch('/api/episode/' + currentEpisode.id);
+  const epFull = await epRes.json();
+  currentEpisode.full = epFull;
+  if (currentMode === 'summary') {
+    epText.textContent = t('epTitle', { t: epFull.title || '?' });
+    epText.style.display = 'block'; answerInput.placeholder = t('summaryGuess');
+  } else if (currentMode === 'title') {
+    epText.textContent = epFull.summary || t('noSummary');
+    epText.style.display = 'block'; answerInput.placeholder = t('titleGuess');
+  } else {
+    const imageUrl = currentEpisode.image || '';
+    const videoUrl = currentEpisode.video || '';
+    let hasVisual = false;
+    if (videoUrl) { video.src = videoUrl; video.style.display = 'block'; hasVisual = true; }
+    else if (imageUrl) { img.src = imageUrl; img.style.display = 'block'; hasVisual = true; img.onerror = () => { img.style.display = 'none'; epText.textContent = epFull.summary || t('noSummary'); epText.style.display = 'block'; }; }
+    if (!hasVisual) { epText.textContent = epFull.summary || t('noSummary'); epText.style.display = 'block'; }
+    answerInput.placeholder = t('imageGuess');
+  }
+}
+
+async function checkAnswer() {
+  const answer = $('answerInput').value.trim();
+  if (!answer || !currentEpisode) return;
+  const checkBtn = $('checkBtn'); checkBtn.disabled = true;
+  let answerType = currentMode === 'image' ? 'title' : currentMode;
+  try {
+    const body = { id: currentEpisode.id, type: answerType, answer: answer, username: 'player' };
+    const apiKey = $('debugApiKey')?.value?.trim() || '';
+    if (apiKey.startsWith('sk-')) body.api_key = apiKey;
+    const res = await fetch('/api/check', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    showResult(data, answerType);
+  } catch (e) { showToast('Ошибка'); checkBtn.disabled = false; }
+}
+
+function showResult(data, answerType) {
+  const box = $('resultBox'), checkBtn = $('checkBtn'), answerInput = $('answerInput');
+  const useAI = ($('debugApiKey')?.value?.trim() || '').startsWith('sk-');
+  box.classList.add('show');
+  if (data.passed) {
+    box.className = 'result-box show ok';
+    let html = '<h3>' + t('correct') + '</h3>';
+    if (data.ai) html += '<p style="font-size:11px;opacity:0.4;margin-bottom:4px;">AI: ' + data.ai + '</p>';
+    if (!answeredEpisodes.includes(currentEpisode.id)) {
+      answeredEpisodes.push(currentEpisode.id);
+      score += 10; $('scoreDisplay').textContent = t('score', { s: score });
+      saveState();
+      html += '<p>' + t('points') + '</p>';
+    }
+    html += '<p style="margin-top:8px;font-size:12px;opacity:0.5;">' + t('hitNext') + '</p>';
+    box.innerHTML = html;
+    checkBtn.disabled = true; answerInput.disabled = true;
+  } else {
+    box.className = 'result-box show fail';
+    let html = '<h3>' + t('wrong') + '</h3>';
+    if (data.ai) html += '<p style="font-size:11px;opacity:0.4;margin-bottom:4px;">AI: ' + data.ai + '</p>';
+    html += '<p>' + t('similarity', { s: data.similarity }) + (useAI ? '' : t('need50')) + '</p>';
+    if (data.correct) html += '<p style="margin-top:4px;">' + t('correctAnswer', { a: data.correct }) + '</p>';
+    html += '<p style="margin-top:8px;font-size:12px;opacity:0.5;">' + t('noAccept') + '</p>';
+    box.innerHTML = html;
+    checkBtn.disabled = true; answerInput.disabled = true;
+  }
+}
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    switchMode(btn.dataset.mode);
+  });
+});
+
+$('checkBtn').addEventListener('click', checkAnswer);
+$('answerInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
+
+$('nextBtn').addEventListener('click', () => {
+  stopTimer();
+  roundsPlayed++;
+  saveState();
+  updateProgress();
+  episodesByMode[currentMode] = null;
+  loadEpisodeForMode(currentMode);
+});
+
+function showEndScreen() {
+  stopTimer();
+  if (totalRounds === 67) { gd67Ending(); return; }
+  doShowEndScreen();
+}
+
+function doShowEndScreen() { $('endOverlay').classList.add('show'); $('finalScore').textContent = score; }
+
+function gd67Ending() {
+  document.body.classList.add('shake');
+  const diffs = ['/static/gdtheme/difficulty_auto_btn_001.png','/static/gdtheme/difficulty_01_btn_001.png','/static/gdtheme/difficulty_02_btn_001.png','/static/gdtheme/difficulty_04_btn_001.png','/static/gdtheme/difficulty_10_btn_001.png','/static/gdtheme/diffIcon_06_btn_001.png','/static/gdtheme/diffIcon_08_btn_001.png'];
+  const corners = [{ x: -100, y: -100 }, { x: window.innerWidth + 100, y: -100 }, { x: -100, y: window.innerHeight + 100 }, { x: window.innerWidth + 100, y: window.innerHeight + 100 }];
+  let count = 0;
+  const totalIcons = 150;
+  const spawnInterval = setInterval(() => {
+    for (let i = 0; i < 4 && count < totalIcons; i++) {
+      const img = document.createElement('img');
+      img.className = 'diff-icon-fly';
+      img.src = diffs[Math.floor(Math.random() * diffs.length)];
+      const corner = corners[count % 4];
+      const targetX = 50 + Math.random() * (window.innerWidth - 100);
+      const targetY = 50 + Math.random() * (window.innerHeight - 100);
+      const tx = targetX - corner.x;
+      const ty = targetY - corner.y;
+      img.style.cssText = `left:${corner.x}px;top:${corner.y}px;--tx:${tx}px;--ty:${ty}px;`;
+      document.body.appendChild(img);
+      requestAnimationFrame(() => img.classList.add('fly'));
+      count++;
+    }
+    if (count >= totalIcons) {
+      clearInterval(spawnInterval);
+      setTimeout(() => {
+        document.body.classList.remove('shake');
+        document.querySelectorAll('.diff-icon-fly').forEach(el => el.remove());
+        doShowEndScreen();
+      }, 2500);
+    }
+  }, 150);
+}
+
+$('postScoreBtn').addEventListener('click', () => {
+  $('endOverlay').classList.remove('show');
+  $('lbModal').classList.add('show');
+  $('usernamePrompt').style.display = 'block';
+  $('lbList').innerHTML = '';
+  postingScore = true;
+  setTimeout(() => $('lbUsername').focus(), 300);
+});
+
+$('backToMenuBtn').addEventListener('click', () => { window.location.href = '/menu'; });
+
+const SHIP_MAP = {};
+function getShipMap() {
+  const theme = localStorage.getItem('luntik_theme') || 'dark';
+  if (theme === 'gd') return { hornyfla: 'ship_1.png', klwp: 'ship_50.png', opencode: 'ship_1Opencode.png' };
+  return {};
+}
+
+async function loadLeaderboard() {
+  try {
+    const res = await fetch('/api/leaderboard');
+    const data = await res.json();
+    renderLeaderboard(data);
+  } catch (e) { $('lbList').innerHTML = '<p style="color:var(--text3);text-align:center;">Не загрузилось</p>'; }
+}
+
+function renderLeaderboard(data) {
+  const list = $('lbList');
+  const shipMap = getShipMap();
+  if (!data || data.length === 0) { list.innerHTML = '<p style="color:var(--text3);text-align:center;padding:20px;">' + t('lbEmpty') + '</p>'; return; }
+  list.innerHTML = data.map((item, i) => {
+    const ship = shipMap[item.username.toLowerCase()];
+    const shipImg = ship ? `<img class="ship-icon" src="/static/gdtheme/${ship}" alt="">` : '';
+    return `<div class="leaderboard-item${item.highlight ? ' highlight' : ''}">
+      <span class="rank">#${i + 1}</span>
+      <span class="name">${shipImg}${escHtml(item.username)}</span>
+      <span class="pts">${item.score}</span>
+    </div>`;
+  }).join('');
+}
+
+function escHtml(s) { return s.replace(/[&<>"]/g, function(m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); }
+
+$('lbSubmitBtn').addEventListener('click', async () => {
+  const username = $('lbUsername').value.trim();
+  if (!username) { showToast('Введите никнейм'); return; }
+  try {
+    const res = await fetch('/api/score', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, score })
+    });
+    const data = await res.json();
+    if (data.error) { showToast(data.error); return; }
+    $('usernamePrompt').style.display = 'none';
+    postingScore = false;
+    data.leaderboard.forEach(item => { if (item.username === username) item.highlight = true; });
+    renderLeaderboard(data.leaderboard);
+    showToast('Ваше место: #' + data.rank);
+  } catch (e) { showToast('Ошибка'); }
+});
+
+$('lbCancelBtn').addEventListener('click', () => {
+  $('usernamePrompt').style.display = 'none';
+  $('lbModal').classList.remove('show');
+  if (!postingScore) $('endOverlay').classList.add('show');
+  postingScore = false;
+});
+
+$('lbCloseBtn').addEventListener('click', () => {
+  $('lbModal').classList.remove('show');
+  $('usernamePrompt').style.display = 'none';
+  postingScore = false;
+});
+
+// Top icon buttons (work for both GD and non-GD)
+function setupBtn(ids, handler) { ids.forEach(id => { const el = $(id); if (el) el.addEventListener('click', handler); }); }
+
+setupBtn(['leaderboardBtn2'], () => {
+  $('lbModal').classList.add('show');
+  $('usernamePrompt').style.display = 'none';
+  loadLeaderboard();
+});
+
+setupBtn(['settingsBtn2'], () => {
+  $('settingsModal').classList.add('show');
+  const theme = localStorage.getItem('luntik_theme') || 'dark';
+  document.querySelector(`#themeGroup input[value="${theme}"]`).checked = true;
+});
+
+setupBtn(['debugTrigger2'], () => {
+  const theme = localStorage.getItem('luntik_theme') || '';
+  if (theme === 'gd' && !gdDialogShown) {
+    gdDialogShown = true;
+    localStorage.setItem('luntik_gdDebugShown', '1');
+    dialogStep = 0;
+    $('dialogIcon').src = '/static/gdtheme/dialogIcon_010-uhd.png';
+    $('dialogText').textContent = t('dialog1');
+    $('dialogOverlay').classList.add('show');
+    return;
+  }
+  $('debugModal').classList.add('show');
+  $('debugPassword').value = '';
+  $('debugPanel').classList.remove('show');
+  $('debugPassword').focus();
+});
+
+$('dialogOverlay').addEventListener('click', () => {
+  if (dialogStep === 0) {
+    dialogStep = 1;
+    $('dialogIcon').src = '/static/gdtheme/dialogIcon_009-uhd.png';
+    $('dialogText').textContent = t('dialog2') + '\n' + t('dialogClose');
+  } else {
+    $('dialogOverlay').classList.remove('show');
+    dialogStep = 0;
+  }
+});
+
+$('lbModal').addEventListener('click', e => { if (e.target === $('lbModal')) { $('lbModal').classList.remove('show'); postingScore = false; } });
+
+$('settingsCloseBtn').addEventListener('click', () => {
+  $('settingsModal').classList.remove('show');
+  const theme = document.querySelector('#themeGroup input:checked').value;
+  applyTheme(theme);
+});
+
+$('settingsModal').addEventListener('click', e => { if (e.target === $('settingsModal')) $('settingsCloseBtn').click(); });
+
+// Lang in settings
+$('settingsLangRu').addEventListener('click', () => {
+  lang = 'ru'; localStorage.setItem('luntik_lang', lang); applyLangUI();
+  if (currentEpisode) renderEpisode();
+});
+$('settingsLangEn').addEventListener('click', () => {
+  lang = 'en'; localStorage.setItem('luntik_lang', lang); applyLangUI();
+  if (currentEpisode) renderEpisode();
+});
+
+function applyTheme(theme) {
+  document.body.className = theme;
+  localStorage.setItem('luntik_theme', theme);
+  const vid = $('gdVideo');
+  const isGd = theme === 'gd';
+  $('gdDecoTop').style.display = isGd ? 'block' : 'none';
+  $('gdDecoBottom').style.display = isGd ? 'block' : 'none';
+  document.querySelectorAll('.modal .gd-deco-top').forEach(el => el.style.display = isGd ? 'block' : 'none');
+  document.querySelectorAll('.modal .gd-deco-bottom').forEach(el => el.style.display = isGd ? 'block' : 'none');
+  if (isGd) {
+    gdDialogShown = localStorage.getItem('luntik_gdDebugShown') === '1';
+    vid.play().catch(() => {});
+  } else {
+    vid.pause();
+  }
+}
+
+const DEBUG_PASSWORD = 'cooked taco';
+
+$('debugUnlockBtn').addEventListener('click', () => {
+  if ($('debugPassword').value.trim().toLowerCase() === DEBUG_PASSWORD) {
+    $('debugPanel').classList.add('show');
+    $('debugPassword').style.display = 'none';
+    $('debugUnlockBtn').style.display = 'none';
+    updateDebugInfo();
+  } else { showToast('Неверный пароль'); }
+});
+
+$('debugPassword').addEventListener('keydown', e => { if (e.key === 'Enter') $('debugUnlockBtn').click(); });
+
+$('debugCloseBtn').addEventListener('click', () => {
+  $('debugModal').classList.remove('show');
+  $('debugPassword').style.display = 'block';
+  $('debugUnlockBtn').style.display = 'block';
+});
+
+$('debugModal').addEventListener('click', e => {
+  if (e.target === $('debugModal')) {
+    $('debugModal').classList.remove('show');
+    $('debugPassword').style.display = 'block';
+    $('debugUnlockBtn').style.display = 'block';
+  }
+});
+
+$('debugSetBtn').addEventListener('click', () => {
+  if (currentEpisode) {
+    const num = currentEpisode.episode_number || '?';
+    const sn = currentEpisode.season || '?';
+    showToast('Серия ' + num + ', сезон ' + sn);
+  }
+});
+
+function updateDebugInfo() {
+  if (currentEpisode) { $('debugEpisodeInfo').textContent = 'Серия: ' + currentEpisode.episode_number + ' | Сезон: ' + currentEpisode.season; }
+  requestAnimationFrame(updateDebugInfo);
+}
+
+const savedTheme = localStorage.getItem('luntik_theme') || 'dark';
+applyTheme(savedTheme);
+applyLangUI();
+
+document.querySelectorAll('.auth-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.auth-tab').forEach(b => { b.style.background = 'transparent'; b.style.color = 'var(--text2)'; b.style.fontWeight = '600'; });
+    btn.style.background = 'rgba(167,139,250,0.2)'; btn.style.color = 'var(--accent)'; btn.style.fontWeight = '700';
+    const tab = btn.dataset.tab;
+    $('authLogin').style.display = tab === 'login' ? 'block' : 'none';
+    $('authSignup').style.display = tab === 'signup' ? 'block' : 'none';
+  });
+});
+
+async function authLogin() {
+  const u = $('loginUsername').value.trim().toLowerCase();
+  const p = $('loginPassword').value;
+  if (!u || !p) { showToast(t('authError')); return; }
+  try {
+    const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) });
+    const data = await res.json();
+    if (data.error) { showToast(data.error); return; }
+    localStorage.setItem('luntik_token', data.token);
+    username = data.username;
+    afterAuth(data.score || 0);
+  } catch (e) { showToast(t('authError')); }
+}
+
+async function authSignup() {
+  const u = $('signupUsername').value.trim().toLowerCase();
+  const p = $('signupPassword').value;
+  if (!u || !p) { showToast(t('authError')); return; }
+  if (u.length < 2 || u.length > 20 || !/^[a-z0-9_]+$/.test(u)) { showToast(t('badUsername')); return; }
+  if (p.length < 3) { showToast(t('authError')); return; }
+  try {
+    const res = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u, password: p }) });
+    const data = await res.json();
+    if (data.error) { showToast(t('authError') + ': ' + data.error); return; }
+    localStorage.setItem('luntik_token', data.token);
+    username = data.username;
+    afterAuth(data.score || 0);
+  } catch (e) { showToast(t('authError')); }
+}
+
+function afterAuth(serverScore) {
+  if (freshStart) clearState();
+  loadState();
+  if (serverScore > score) { score = serverScore; saveState(); }
+  updateNickDisplay();
+  $('scoreDisplay').textContent = t('score', { s: score });
+  updateProgress();
+  $('authModal').classList.remove('show');
+  loadEpisodeForMode('title');
+}
+
+$('loginBtn').addEventListener('click', authLogin);
+$('signupBtn').addEventListener('click', authSignup);
+$('loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') authLogin(); });
+$('signupPassword').addEventListener('keydown', e => { if (e.key === 'Enter') authSignup(); });
+
+async function initAuth() {
+  const token = localStorage.getItem('luntik_token');
+  if (!token) { $('authModal').classList.add('show'); return; }
+  try {
+    const res = await fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token }) });
+    const data = await res.json();
+    if (data.valid) { username = data.username; afterAuth(data.score || 0); }
+    else { localStorage.removeItem('luntik_token'); $('authModal').classList.add('show'); }
+  } catch (e) { $('authModal').classList.add('show'); }
+}
+
+initAuth();
+</script>
+</body>
+</html>
